@@ -1,0 +1,345 @@
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAPPY BIRTHDAY BBY</title>
+
+<style>
+
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;100;109&family=Great+Vibes&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+overflow:hidden;
+background:linear-gradient(135deg,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white,pink,white);
+height:100vh;
+}
+
+.page{
+position:absolute;
+width:100%;
+height:100vh;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+overflow:hidden;
+padding:20px;
+}
+
+.page.active{
+display:flex;
+animation:fade .8s ease;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:scale(.95);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+.title{
+font-size:55px;
+color:black;
+font-family:'Great Vibes',cursive;
+text-shadow:0 0 15px black;
+}
+
+.content{
+width:90%;
+max-width:420px;
+background:rgba(255,255,255,.18);
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:20px;
+border:1px solid rgba(255,255,255,.4);
+color:white;
+box-shadow:0 0 30px black;
+z-index:2;
+}
+
+.glassBtn{
+        padding: 12px 25px;
+        border: none;
+        border-radius: 30px;
+        background: pink;
+        color: white;
+        font-size: 20px;
+        cursor: pointer;
+        transition: 1s;
+}
+
+.glassBtn:hover{
+transform:scale(1.08);
+background:black;
+color:#ff4f93;
+}
+
+.note{
+width:90%;
+max-width:420px;
+background:rgba(255,255,255,.18);
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:20px;
+border:1px solid rgba(255,255,255,.4);
+color:black;
+box-shadow:0 0 30px black;
+z-index:2;
+}
+
+.note h2{
+margin-bottom:15px;
+font-size:30px;
+font-family:'Great Vibes',cursive;
+box-shadow:0 0 30px black;
+}
+
+.note p{
+font-size:18px;
+line-height:1.8;
+
+}
+
+.heart-container{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+}
+
+.heart{
+position:absolute;
+top:-50px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-50px) rotate(0deg);
+opacity:1;
+}
+100%{
+transform:translateY(110vh) rotate(360deg);
+opacity:0;
+}
+}
+.note h4{
+text-shadow:0 0 30px black;
+}
+
+</style>
+
+</head>
+
+<body>
+<head>
+
+<style>
+
+body{
+  
+.watermark{
+    position: fixed;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 6px 18px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    color: black (300,1,3,0.6);
+    font-family: "Great Vibes", cursive;
+    font-siz 20px;
+    pointer-events: none;
+    box-shadow:0 0 30px black;
+}
+
+</style><style>
+.falling-heart {
+    position: fixed;
+    top: -100px;
+    left: 0;
+
+    /* Background se ek layer upar */
+    z-index: 100;
+
+    pointer-events: none;
+    user-select: none;
+
+    font-size: 20px;
+
+    animation: smoothHeartFall linear forwards;
+    will-change: transform, opacity;
+}
+
+@keyframes smoothHeartFall {
+    0% {
+        transform: translate3d(0, -40px, 0) rotate(0deg);
+        opacity: 0;
+    }
+
+    8% {
+        opacity: 0.9;
+    }
+
+    50% {
+        transform: translate3d(25px, 55vh, 0) rotate(180deg);
+    }
+
+    100% {
+        transform: translate3d(-25px, 110vh, 0) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+
+<script>
+function createHeart() {
+    const heart = document.createElement("span");
+
+    heart.className = "falling-heart";
+    heart.textContent = " • ";
+
+    // Random position
+    heart.style.left = Math.random() * 100 + "vw";
+
+    // Random size
+    heart.style.fontSize =
+        (16 + Math.random() * 16) + "px";
+
+    // Random speed
+    const duration = 5 + Math.random() * 4;
+    heart.style.animationDuration = duration + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, duration * 1000 + 500);
+}
+
+/* 💗 Zyada hearts */
+setInterval(createHeart, 100);
+
+/* Starting burst */
+for (let i = 0; i < 15; i++) {
+    setTimeout(createHeart, i * 100);
+}
+</script>
+</head>
+<!-- ================= PAGE 1 ================= -->
+
+<section id="page1" class="page active">
+
+<div class="content">
+
+<h6 class="title">
+Happy Birthday Bby
+</h6>
+<br>
+
+<p class="subtitle">
+</p>
+
+<button id="openBtn" class="glassBtn"> →
+</button>
+
+</div>
+
+</section>
+
+
+<section id="page2" class="page">
+
+<div class="heart-container"></div>
+
+<div class="note">
+
+<h2></h2>
+
+<h4>
+BHAGWAN AAPKO HMESA KHUS RAKHE....
+<br>APKI HRR ICHA PURI HO✨💗<br>
+OR AAP HMESA HSTE RHO🤌🏻 
+</h4> 
+<BR>
+
+<button id="nextBtn" class="glassBtn">
+→
+</button>
+
+</div>
+
+</section>
+
+<!-- ================= PAGE 3 ================= -->
+
+<section id="page3" class="page">
+
+<div class="heart-container"></div>
+
+<div class="note">
+
+<h2></h2>
+<p><b>I LUVV UU KANNUU...💗</p></b>
+<br>
+ <a href="https://gifft.me/o/hm/8f30pus1icdazidduv7iu01l" onclick="alert('Apke liye ek chota sa pehla gift👉🏻👈🏻')" class=glassBtn >🎁 
+→</a></div><br>
+
+<BR>
+
+<br><br><br><br><br><br><br>
+<div class="watermark">
+    <h6>MADE BY BALIYAN YUVI</h6>
+</div>
+</section>
+
+<script>
+// Pages
+const page1 = document.getElementById("page1");
+const page2 = document.getElementById("page2");
+const page3 = document.getElementById("page3");
+
+// Buttons
+const openBtn = document.getElementById("openBtn");
+const nextBtn = document.getElementById("nextBtn");
+const lastBtn = document.getElementById("lastBtn");
+
+// Open Page 2
+openBtn.addEventListener("click", () => {
+    page1.classList.remove("active");
+    page2.classList.add("active");
+});
+
+// Open Page 3
+nextBtn.addEventListener("click", () => {
+    page2.classList.remove("active");
+    page3.classList.add("active");
+});
+
+// Last Button
+lastBtn.addEventListener("click", () => {
+    window.open("#", "_blank");   // Yahan apna link laga dena
+});
+
+
+</script>
+</body>
+</html>
